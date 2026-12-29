@@ -19,7 +19,9 @@ nav a{display:block;color:var(--brown);border:2px solid var(--brown);padding:8px
 nav a[aria-current=page]{background:var(--yellow)}
 nav a+a{position:relative}
 nav a+a:before{content:"";position:absolute;left:-19px;top:-4px;height:calc(100% + 8px);border-left:2px solid var(--brown)}
-.hero{margin:0 1%;aspect-ratio:3.27/1;border-radius:42px;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85');background-position:center 52%;background-size:cover}
+.hero{position:relative;margin:0 1%;aspect-ratio:3.27/1;border-radius:42px;overflow:hidden;background:#e9b46d}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:0;transition:opacity 1.4s ease}
+.hero img.active{opacity:1}
 main{text-align:center;padding:18px 16px 90px}
 h1{font-size:clamp(2rem,4.5vw,4.2rem);font-weight:300;margin:0;line-height:1.25}
 @media(max-width:700px){
@@ -38,6 +40,7 @@ header{gap:6px;padding-left:8px;padding-right:8px}
 nav{gap:8px}
 nav a{font-size:.82rem;padding:6px 7px}
 }
+@media(prefers-reduced-motion:reduce){.hero img{transition:none}}
 </style>
 </head>
 <body>
@@ -48,8 +51,25 @@ nav a{font-size:.82rem;padding:6px 7px}
 <a href="#merry-days">Merry Days</a>
 </nav>
 </header>
-<section class="hero" aria-label="Sunset photograph"></section>
+<section class="hero" aria-label="Rotating sunset photographs">
+<img class="active" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85" alt="Golden sunrise over a peaceful landscape">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85" alt="Warm sunset light over a wide landscape">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85" alt="Sunset colors over the ocean">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85" alt="Golden evening light over mountains">
+</section>
 <main id="honest-news"><h1>News Articles on the Sun</h1></main>
 <section id="merry-days" aria-label="Merry Days"></section>
+<script>
+(function(){
+ const slides=Array.from(document.querySelectorAll('.hero img'));
+ if(slides.length<2)return;
+ let current=0;
+ window.setInterval(function(){
+   slides[current].classList.remove('active');
+   current=(current+1)%slides.length;
+   slides[current].classList.add('active');
+ },5000);
+})();
+</script>
 </body>
 </html>
