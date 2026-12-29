@@ -3,25 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merry Days | HonestlyBro</title>
+<title>MerryDays | HonestlyBro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Kalam:wght@300;400&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Kalam:wght@400;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--brown:#895b2b;--yellow:#ffd044}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--brown);font-family:'Kalam',cursive;min-height:100vh}
-header{width:100%;padding:22px 4% 18px;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff}
-.brand{font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif;font-size:clamp(2.8rem,5.7vw,5.4rem);font-weight:800;line-height:.95;letter-spacing:-.055em;color:var(--yellow);text-decoration:none;white-space:nowrap}
-nav{display:flex;align-items:center;gap:34px}
-nav a{display:block;color:var(--brown);border:2px solid var(--brown);padding:8px 22px;text-decoration:none;font-size:clamp(1.15rem,2.2vw,2rem);line-height:1.2;white-space:nowrap}
-nav a[aria-current=page]{background:var(--yellow)}
-nav a+a{position:relative}
-nav a+a:before{content:"";position:absolute;left:-19px;top:-4px;height:calc(100% + 8px);border-left:2px solid var(--brown)}
-main{min-height:160vh;padding:48px 16px;text-align:center}
-h1{margin:0;color:#000;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(2rem,4.5vw,4.2rem);font-weight:800}
-@media(max-width:700px){header{padding:24px 14px 18px;gap:10px}.brand{font-size:clamp(1.8rem,7.6vw,3.25rem);letter-spacing:-.06em}nav{gap:12px;flex-shrink:0}nav a{font-size:clamp(.9rem,3.2vw,1.25rem);padding:7px 10px;border-width:1.5px}nav a+a:before{left:-8px;border-left-width:1.5px}main{padding:38px 12px}}
-@media(max-width:380px){header{gap:6px;padding-left:8px;padding-right:8px}.brand{font-size:1.7rem}nav{gap:8px}nav a{font-size:.82rem;padding:6px 7px}}
+body{margin:0;min-height:100vh;background:#fce8ef;color:#382c32;font-family:'Kalam',cursive;overflow-x:hidden}
+header{position:relative;z-index:5;background:#fffafc;padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 3px 12px #8c52651a}
+.brand{font-family:'Baloo 2',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1;color:#e9b6cb;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:12px}
+nav a{color:#74515f;border:2px solid #e8bfd0;border-radius:18px;padding:7px 14px;text-decoration:none;font-size:clamp(.9rem,2vw,1.2rem);white-space:nowrap}
+nav a[aria-current=page]{background:#f8dce7}
+.scene{position:relative;min-height:calc(100vh - 80px);padding:100px 16px 80px;overflow:hidden;background:linear-gradient(180deg,#f9e5ed 0%,#fceff3 65%,#fff8fa 100%)}
+.trees{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tree{position:absolute;bottom:-28px;width:0;height:0;border-left:clamp(48px,8vw,105px) solid transparent;border-right:clamp(48px,8vw,105px) solid transparent;border-bottom:clamp(170px,29vw,340px) solid #6f9b78;filter:drop-shadow(0 5px 2px #496c5330);animation:sway 4s ease-in-out infinite alternate;transform-origin:bottom center}
+.tree:before,.tree:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:inherit;border-right:inherit}
+.tree:before{top:55px;border-bottom:clamp(125px,21vw,240px) solid #86ad8b}
+.tree:after{top:112px;border-left-width:clamp(36px,6vw,78px);border-right-width:clamp(36px,6vw,78px);border-bottom:clamp(90px,15vw,175px) solid #a5c5a0}
+.tree:nth-child(1){left:-2%;transform:scale(.78);animation-delay:-1s}
+.tree:nth-child(2){left:13%;transform:scale(.58);animation-delay:-2s}
+.tree:nth-child(3){right:12%;transform:scale(.65);animation-delay:-.5s}
+.tree:nth-child(4){right:-3%;transform:scale(.9);animation-delay:-1.5s}
+.tree:nth-child(5){left:42%;transform:scale(.42);animation-delay:-3s}
+.ornaments{position:absolute;inset:0}
+.ornaments i{position:absolute;width:13px;height:13px;border-radius:50%;background:#f5c3d7;box-shadow:0 0 0 3px #fff8}
+.ornaments i:nth-child(1){left:7%;top:28%;background:#f5d36d}.ornaments i:nth-child(2){left:22%;top:57%}.ornaments i:nth-child(3){right:8%;top:32%;background:#f5d36d}.ornaments i:nth-child(4){right:25%;top:62%}.ornaments i:nth-child(5){left:48%;top:18%;background:#fff}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+.card{position:relative;z-index:2;width:min(760px,calc(100% - 24px));min-height:390px;margin:0 auto;background:#fffdfd;border:3px solid #fff;border-radius:34px;padding:76px 26px 50px;box-shadow:0 12px 30px #73495b30;outline:2px dashed #efc6d6;outline-offset:-13px}
+h1{position:absolute;z-index:3;top:-45px;left:50%;transform:translateX(-50%) rotate(-2deg);margin:0;padding:7px 34px 12px;border-radius:28px;background:#f7d5e2;color:#d98eae;font-family:'Baloo 2',sans-serif;font-size:clamp(2.6rem,8vw,5rem);font-weight:800;line-height:1.05;white-space:nowrap;text-shadow:2px 3px 0 #fff;box-shadow:0 5px 0 #eab8cc,0 8px 15px #75485b20}
+.new-facts{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(2rem,5vw,3.4rem);color:#111;text-align:center;margin:16px 0}
+.sparkle{position:absolute;color:#e7a6bf;font-size:28px;z-index:3}
+.sparkle.one{top:32px;left:8%}.sparkle.two{right:8%;bottom:40px}
+@media(max-width:600px){header{padding:14px 10px}.brand{font-size:1.8rem}nav{gap:6px}nav a{padding:6px 8px;font-size:.85rem;border-width:1.5px}.scene{padding-top:110px}.card{min-height:48vh;padding:65px 18px 35px;border-radius:27px}h1{top:-36px;padding:7px 22px 10px;font-size:clamp(2.4rem,10vw,3.5rem)}.tree:nth-child(2){left:3%}.tree:nth-child(3){right:2%}}
+@media(prefers-reduced-motion:reduce){.tree{animation:none}}
 </style>
 </head>
 <body>
@@ -29,9 +44,19 @@ h1{margin:0;color:#000;font-family:'Montserrat',Arial,sans-serif;font-size:clamp
 <a class="brand" href="./" aria-label="HonestlyBro home">HonestlyBro</a>
 <nav aria-label="Main navigation">
 <a href="./">Honest News</a>
-<a href="merry-days.html" aria-current="page">Merry Days</a>
+<a href="merry-days.html" aria-current="page">MerryDays</a>
 </nav>
 </header>
-<main><h1>Merry Days</h1></main>
+<main class="scene">
+<div class="trees" aria-hidden="true">
+<div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div>
+<div class="ornaments"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<section class="card" aria-label="MerryDays front page">
+<h1>MerryDays</h1>
+<div class="sparkle one">✦</div><div class="sparkle two">✧</div>
+<div class="new-facts">New Facts</div>
+</section>
+</main>
 </body>
 </html>
