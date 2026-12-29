@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Days | HonestlyBro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Kalam:wght@300;400&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#895b2b;--yellow:#ffd044}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--brown);font-family:'Kalam',cursive;min-height:100vh}
+header{width:100%;padding:22px 4% 18px;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff}
+.brand{font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif;font-size:clamp(2.8rem,5.7vw,5.4rem);font-weight:800;line-height:.95;letter-spacing:-.055em;color:var(--yellow);text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:34px}
+nav a{display:block;color:var(--brown);border:2px solid var(--brown);padding:8px 22px;text-decoration:none;font-size:clamp(1.15rem,2.2vw,2rem);line-height:1.2;white-space:nowrap}
+nav a[aria-current=page]{background:var(--yellow)}
+nav a+a{position:relative}
+nav a+a:before{content:"";position:absolute;left:-19px;top:-4px;height:calc(100% + 8px);border-left:2px solid var(--brown)}
+main{min-height:160vh;padding:48px 16px;text-align:center}
+h1{margin:0;color:#000;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(2rem,4.5vw,4.2rem);font-weight:800}
+@media(max-width:700px){header{padding:24px 14px 18px;gap:10px}.brand{font-size:clamp(1.8rem,7.6vw,3.25rem);letter-spacing:-.06em}nav{gap:12px;flex-shrink:0}nav a{font-size:clamp(.9rem,3.2vw,1.25rem);padding:7px 10px;border-width:1.5px}nav a+a:before{left:-8px;border-left-width:1.5px}main{padding:38px 12px}}
+@media(max-width:380px){header{gap:6px;padding-left:8px;padding-right:8px}.brand{font-size:1.7rem}nav{gap:8px}nav a{font-size:.82rem;padding:6px 7px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./" aria-label="HonestlyBro home">HonestlyBro</a>
+<nav aria-label="Main navigation">
+<a href="./">Honest News</a>
+<a href="merry-days.html" aria-current="page">Merry Days</a>
+</nav>
+</header>
+<main><h1>Merry Days</h1></main>
+</body>
+</html>
