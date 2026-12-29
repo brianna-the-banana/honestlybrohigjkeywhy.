@@ -19,10 +19,11 @@ nav a{display:block;color:var(--brown);border:2px solid var(--brown);padding:8px
 nav a[aria-current=page]{background:var(--yellow)}
 nav a+a{position:relative}
 nav a+a:before{content:"";position:absolute;left:-19px;top:-4px;height:calc(100% + 8px);border-left:2px solid var(--brown)}
-.hero{position:relative;margin:0 1%;aspect-ratio:3.27/1;border-radius:42px;overflow:hidden;background:#e9b46d}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:0;transition:opacity 1.4s ease}
-.hero img.active{opacity:1}
-main{text-align:center;padding:18px 16px 90px}
+.news-page{position:relative;min-height:200vh;overflow:hidden;background:#e9b46d}
+.news-page>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;opacity:0;transition:opacity 1.4s ease}
+.news-page>img.active{opacity:1}
+main{position:relative;z-index:1;min-height:200vh;text-align:center;padding:24px 16px 90px}
+h1{text-shadow:0 1px 3px rgba(255,255,255,.7)}
 h1{display:block;width:100%;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(2rem,4.5vw,4.2rem);font-weight:800;color:#000;text-align:center;margin:0 auto;line-height:1.25}
 @media(max-width:700px){
 header{padding:24px 14px 18px;flex-direction:row;flex-wrap:nowrap;gap:10px}
@@ -30,8 +31,8 @@ header{padding:24px 14px 18px;flex-direction:row;flex-wrap:nowrap;gap:10px}
 nav{gap:12px;flex-shrink:0}
 nav a{font-size:clamp(.9rem,3.2vw,1.25rem);padding:7px 10px;border-width:1.5px}
 nav a+a:before{left:-8px;border-left-width:1.5px}
-.hero{aspect-ratio:3.27/1;border-radius:24px;margin:0 10px}
-main{padding:14px 8px 70px}
+.news-page{min-height:200vh}
+main{min-height:200vh;padding:14px 8px 70px}
 h1{font-size:clamp(1.55rem,5vw,2.25rem);white-space:nowrap}
 }
 @media(max-width:380px){
@@ -51,13 +52,13 @@ nav a{font-size:.82rem;padding:6px 7px}
 <a href="#merry-days">Merry Days</a>
 </nav>
 </header>
-<section class="hero" aria-label="Rotating sunset photographs">
+<section class="news-page" aria-label="New Facts with rotating sunset backgrounds">
 <img class="active" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85" alt="Golden sunrise over a peaceful landscape">
 <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85" alt="Warm sunset light over a wide landscape">
 <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85" alt="Sunset colors over the ocean">
 <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=85" alt="Golden evening light over mountains">
-</section>
 <main id="honest-news"><h1>New Facts</h1></main>
+</section>
 <section id="merry-days" aria-label="Merry Days"></section>
 <script>
 (function(){
